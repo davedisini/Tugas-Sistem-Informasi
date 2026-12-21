@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aplikasi Kasir Ayam Geprek Hot Abdul Muis"
+    />
+    <title>Kasir Ayam Geprek Hot Abdul Muis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="header-content">
+        <div class="brand">
+          <img class="logo" src="Firefly_RemoveBackground.png" alt="logo" />
+          <div>
+            <h1>Ayam Geprek Hot Abdul Muis</h1>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav class="navigation">
+        <button class="nav-btn active" type="button" data-section="transaksi">
+          Transaksi
+        </button>
+
+        <button class="nav-btn" type="button" data-section="laporan">
+          Laporan
+        </button>
+      </nav>
+
+      <!-- HALAMAN TRANSAKSI -->
+      <section id="transaksi" class="section active">
+        <div class="page-heading">
+          <div>
+            <h2>Transaksi Penjualan</h2>
+            <p>Pilih menu dan lakukan transaksi pelanggan.</p>
+          </div>
+        </div>
+
+        <div class="transaction-layout">
+          <div class="menu-panel panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Daftar Menu</h3>
+                <p>Pilih makanan, minuman, atau tambahan.</p>
+              </div>
+            </div>
+
+            <div id="menuContainer"></div>
+          </div>
+
+          <aside class="cart-panel panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Keranjang</h3>
+                <p>Pesanan pelanggan</p>
+              </div>
+            </div>
+
+            <div id="cartItems" class="cart-items"></div>
+
+            <div class="cart-total">
+              <span>Total Pembayaran</span>
+              <strong id="cartTotal">Rp0</strong>
+            </div>
+
+            <form id="transactionForm">
+              <div class="form-group">
+                <label for="customerName">Nama Pelanggan</label>
+                <input
+                  type="text"
+                  id="customerName"
+                  placeholder="Masukkan nama pelanggan"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="orderType">Jenis Pesanan</label>
+                <select id="orderType">
+                  <option value="Makan di Tempat">Makan di Tempat</option>
+                  <option value="Dibawa Pulang">Dibawa Pulang</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Metode Pembayaran</label>
+
+                <div class="payment-options">
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="Tunai" />
+                    <span>Tunai</span>
+                  </label>
+
+                  <label class="payment-option">
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="Non Tunai"
+                    />
+                    <span>QRIS/E - wallet</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="orderNotes">Catatan Pesanan</label>
+                <textarea
+                  id="orderNotes"
+                  rows="3"
+                  placeholder="Catatan tambahan (opsional)"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                Selesaikan Transaksi
+              </button>
+            </form>
+          </aside>
+        </div>
+      </section>
+
+      <!-- HALAMAN LAPORAN -->
+      <section id="laporan" class="section">
+        <div class="page-heading">
+          <div>
+            <h2>Laporan Penjualan</h2>
+            <p>Ringkasan pendapatan dan riwayat transaksi.</p>
+          </div>
+        </div>
+
+        <div class="report-filter panel">
+          <div class="form-group">
+            <label for="reportDate">Filter Tanggal Transaksi</label>
+            <input type="date" id="reportDate" />
+          </div>
+
+          <button type="button" id="clearDateBtn" class="secondary-btn">
+            Reset Filter
+          </button>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-card primary-card">
+            <p>Total Pendapatan</p>
+            <h3 id="totalIncome">Rp0</h3>
+          </div>
+
+          <div class="summary-card">
+            <p>Pembayaran Tunai</p>
+            <h3 id="cashIncome">Rp0</h3>
+          </div>
+
+          <div class="summary-card">
+            <p>Pembayaran Non Tunai</p>
+            <h3 id="nonCashIncome">Rp0</h3>
+          </div>
+        </div>
+
+        <div class="history-panel panel">
+          <div class="history-heading">
+            <div>
+              <h3>Riwayat Transaksi</h3>
+              <p id="transactionCount">0 transaksi</p>
+            </div>
+
+            <div class="backup-actions">
+              <button type="button" id="exportPdfBtn" class="export-btn">
+                ↓ Export PDF
+              </button>
+
+              <button type="button" id="exportExcelBtn" class="excel-btn">
+                ↓ Export Excel
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>No. Transaksi</th>
+                  <th>Waktu</th>
+                  <th>Pelanggan</th>
+                  <th>Pesanan</th>
+                  <th>Jenis</th>
+                  <th>Pembayaran</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+
+              <tbody id="historyTable">
+                <tr>
+                  <td colspan="7" class="empty-table">Belum ada transaksi.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 Ayam Geprek Hot Abdul Muis. All Rights Reserved.</p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Library untuk ekspor laporan PDF dan Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <script src="script.js"></script>
+  </body>
+</html>
